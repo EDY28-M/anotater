@@ -31,7 +31,7 @@ class BoardManager: @unchecked Sendable {
     }
 
     var displayName: String {
-        return currentBoardType == .blackboard ? "Blackboard" : "Whiteboard"
+        currentBoardType == .blackboard ? L10n.boardBlackboard : L10n.boardWhiteboard
     }
 
     var opacity: Double {

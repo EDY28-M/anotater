@@ -11,6 +11,11 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
         }
     }
 
+    func testDisplayShortcutIncludesControlModifier() {
+        XCTAssertEqual(ShortcutManager.shared.displayShortcut(for: .pen), "⌃3")
+        XCTAssertEqual(ShortcutManager.shared.displayShortcut(for: .arrow), "⌃1")
+    }
+
     func testDefaultShortcuts() {
         for tool in ShortcutKey.allCases {
             XCTAssertEqual(
@@ -27,12 +32,10 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
     }
 
     func testDuplicateShortcutNotAllowed() {
-        // Given the default for Arrow is "a", attempt to set Pen to "a".
-        ShortcutManager.shared.setShortcut("a", for: .pen)
-        // The set should be rejected and Pen remains its default ("q").
+        ShortcutManager.shared.setShortcut("1", for: .pen)
         XCTAssertEqual(
             ShortcutManager.shared.getShortcut(for: .pen), ShortcutKey.pen.defaultKey,
-            "Pen shortcut should not update to 'a' because Arrow already uses it")
+            "Pen shortcut should not update to '1' because Arrow already uses it")
     }
 
     func testResetToDefault() {
@@ -54,20 +57,19 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
     }
 
     func testIsShortcutTaken() {
-        // With defaults in place, Arrow is "a" and Pen is "p".
         XCTAssertTrue(
-            ShortcutManager.shared.isShortcutTaken("a", excluding: .pen),
-            "The shortcut 'a' is taken by Arrow")
+            ShortcutManager.shared.isShortcutTaken("1", excluding: .pen),
+            "The shortcut '1' is taken by Arrow")
         XCTAssertFalse(
-            ShortcutManager.shared.isShortcutTaken("a", excluding: .arrow),
-            "Excluding Arrow, 'a' should not be taken")
+            ShortcutManager.shared.isShortcutTaken("1", excluding: .arrow),
+            "Excluding Arrow, '1' should not be taken")
     }
 
     func testCounterShortcut() {
         XCTAssertEqual(
             ShortcutManager.shared.getShortcut(for: .counter),
             ShortcutKey.counter.defaultKey,
-            "Default shortcut for Counter should be 'n'"
+            "Default shortcut for Counter should be '6'"
         )
 
         // Set a custom shortcut
@@ -91,7 +93,7 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
         XCTAssertEqual(
             ShortcutManager.shared.getShortcut(for: .line),
             ShortcutKey.line.defaultKey,
-            "Default shortcut for Line should be 'l'"
+            "Default shortcut for Line should be '2'"
         )
 
         // Set a custom shortcut for line (use a key not taken by toggleClickEffects)
@@ -138,14 +140,13 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
     // MARK: - Default Shortcut Tests
     
     func testAllDefaultShortcuts() {
-        // Test all default keyboard shortcuts
-        XCTAssertEqual(ShortcutKey.pen.defaultKey, "p", "Pen should be 'p'")
-        XCTAssertEqual(ShortcutKey.arrow.defaultKey, "a", "Arrow should be 'a'")
-        XCTAssertEqual(ShortcutKey.line.defaultKey, "l", "Line should be 'l'")
-        XCTAssertEqual(ShortcutKey.highlighter.defaultKey, "h", "Highlighter should be 'h'")
-        XCTAssertEqual(ShortcutKey.rectangle.defaultKey, "r", "Rectangle should be 'r'")
-        XCTAssertEqual(ShortcutKey.circle.defaultKey, "o", "Circle should be 'o'")
-        XCTAssertEqual(ShortcutKey.counter.defaultKey, "n", "Counter should be 'n'")
+        XCTAssertEqual(ShortcutKey.arrow.defaultKey, "1", "Arrow should be '1'")
+        XCTAssertEqual(ShortcutKey.line.defaultKey, "2", "Line should be '2'")
+        XCTAssertEqual(ShortcutKey.pen.defaultKey, "3", "Pen should be '3'")
+        XCTAssertEqual(ShortcutKey.highlighter.defaultKey, "4", "Highlighter should be '4'")
+        XCTAssertEqual(ShortcutKey.rectangle.defaultKey, "q", "Rectangle should be 'q'")
+        XCTAssertEqual(ShortcutKey.circle.defaultKey, "5", "Circle should be '5'")
+        XCTAssertEqual(ShortcutKey.counter.defaultKey, "6", "Counter should be '6'")
         XCTAssertEqual(ShortcutKey.text.defaultKey, "t", "Text should be 't'")
         XCTAssertEqual(ShortcutKey.select.defaultKey, "v", "Select should be 'v'")
         XCTAssertEqual(ShortcutKey.colorPicker.defaultKey, "c", "Color Picker should be 'c'")
@@ -170,24 +171,22 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
         XCTAssertEqual(shortcuts.count, ShortcutKey.allCases.count, "All shortcuts should be unique")
     }
     
-    func testFirstLetterShortcuts() {
-        // Test that shortcuts generally match the first letter of the tool
-        XCTAssertEqual(ShortcutKey.pen.defaultKey, "p", "Pen starts with 'p'")
-        XCTAssertEqual(ShortcutKey.arrow.defaultKey, "a", "Arrow starts with 'a'")
-        XCTAssertEqual(ShortcutKey.line.defaultKey, "l", "Line starts with 'l'")
-        XCTAssertEqual(ShortcutKey.highlighter.defaultKey, "h", "Highlighter starts with 'h'")
-        XCTAssertEqual(ShortcutKey.rectangle.defaultKey, "r", "Rectangle starts with 'r'")
-        XCTAssertEqual(ShortcutKey.counter.defaultKey, "n", "Counter uses 'n' (Number)")
-        XCTAssertEqual(ShortcutKey.text.defaultKey, "t", "Text starts with 't'")
-        XCTAssertEqual(ShortcutKey.toggleBoard.defaultKey, "b", "Board starts with 'b'")
+    func testDrawingToolNumberShortcuts() {
+        XCTAssertEqual(ShortcutKey.arrow.defaultKey, "1")
+        XCTAssertEqual(ShortcutKey.line.defaultKey, "2")
+        XCTAssertEqual(ShortcutKey.pen.defaultKey, "3")
+        XCTAssertEqual(ShortcutKey.highlighter.defaultKey, "4")
+        XCTAssertEqual(ShortcutKey.rectangle.defaultKey, "q")
+        XCTAssertEqual(ShortcutKey.circle.defaultKey, "5")
+        XCTAssertEqual(ShortcutKey.counter.defaultKey, "6")
     }
     
     func testShortcutCustomization() {
         // Verify users can still customize shortcuts
         let customShortcuts = [
-            (ShortcutKey.pen, "1"),
-            (ShortcutKey.line, "2"),
-            (ShortcutKey.highlighter, "3")
+            (ShortcutKey.pen, "9"),
+            (ShortcutKey.line, "8"),
+            (ShortcutKey.highlighter, "0")
         ]
         
         for (tool, customKey) in customShortcuts {
@@ -201,8 +200,8 @@ final class ShortcutManagerTests: XCTestCase, Sendable {
         
         // Reset and verify defaults are restored
         ShortcutManager.shared.resetAllToDefault()
-        XCTAssertEqual(ShortcutManager.shared.getShortcut(for: .pen), "p")
-        XCTAssertEqual(ShortcutManager.shared.getShortcut(for: .line), "l")
-        XCTAssertEqual(ShortcutManager.shared.getShortcut(for: .highlighter), "h")
+        XCTAssertEqual(ShortcutManager.shared.getShortcut(for: .pen), "3")
+        XCTAssertEqual(ShortcutManager.shared.getShortcut(for: .line), "2")
+        XCTAssertEqual(ShortcutManager.shared.getShortcut(for: .highlighter), "4")
     }
 }

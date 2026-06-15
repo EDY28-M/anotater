@@ -1625,7 +1625,7 @@ class OverlayView: NSView, NSTextFieldDelegate {
             window.invalidateCursorRects(for: window.overlayView)
             window.overlayView.updateCursor()
         }
-        AppDelegate.shared?.updateCurrentToolMenuItem(to: previousTool.displayName)
+        AppDelegate.shared?.updateCurrentToolMenuItem(to: previousTool)
     }
 
     @objc func finalizeTextAnnotation(_ sender: NSTextField) {

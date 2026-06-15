@@ -15,6 +15,7 @@ struct GeneralSettingsView: View {
     private var persistTextMode = false
     @AppStorage(UserDefaults.defaultTextFontSizeKey)
     private var defaultTextSize: Double = Double(defaultTextAnnotationFontSize)
+    @ObservedObject private var localization = LocalizationManager.shared
     @State private var boardOpacity: Double = BoardManager.shared.opacity
     @State private var clickEffectsEnabled: Bool = CursorHighlightManager.shared.clickEffectsEnabled
     @State private var cursorHighlightEnabled: Bool = CursorHighlightManager.shared.cursorHighlightEnabled
@@ -30,18 +31,44 @@ struct GeneralSettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 SettingsSection(
-                    icon: "keyboard",
-                    title: "Keyboard Shortcuts",
-                    subtitle: "Set keyboard shortcuts to activate Annotate and jump to specific modes"
+                    icon: "globe",
+                    title: L10n.sectionLanguage,
+                    subtitle: L10n.sectionLanguageSubtitle
                 ) {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Activation Shortcut")
+                            Text(L10n.languageLabel)
                                 .font(.system(size: 13, weight: .semibold))
-                            Text("Primary keyboard shortcut to activate Annotate")
+                        }
+                        Spacer()
+                        Picker("", selection: Binding(
+                            get: { localization.language },
+                            set: { localization.setLanguage($0) }
+                        )) {
+                            ForEach(AppLanguage.allCases) { language in
+                                Text(language.displayName).tag(language)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .frame(width: 140)
+                    }
+                }
+
+                Divider()
+
+                SettingsSection(
+                    icon: "keyboard",
+                    title: L10n.sectionKeyboardShortcuts,
+                    subtitle: L10n.sectionKeyboardShortcutsSubtitle
+                ) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.activationShortcut)
+                                .font(.system(size: 13, weight: .semibold))
+                            Text(L10n.activationShortcutDesc)
                                 .font(.system(size: 11))
                                 .foregroundStyle(.secondary)
-                            Text("Requires modifier keys (⌘, ⌥, ⌃, or ⇧)")
+                            Text(L10n.requiresModifiers)
                                 .font(.system(size: 10))
                                 .foregroundStyle(.tertiary)
                                 .padding(.top, 2)
@@ -52,12 +79,28 @@ struct GeneralSettingsView: View {
 
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Always-On Mode")
+                            Text(L10n.regionZoomShortcut)
                                 .font(.system(size: 13, weight: .semibold))
-                            Text("Keep Annotate active without auto-hide")
+                            Text(L10n.regionZoomShortcutDesc)
                                 .font(.system(size: 11))
                                 .foregroundStyle(.secondary)
-                            Text("Requires modifier keys (⌘, ⌥, ⌃, or ⇧)")
+                            Text(L10n.defaultControlZ)
+                                .font(.system(size: 10))
+                                .foregroundStyle(.tertiary)
+                                .padding(.top, 2)
+                        }
+                        Spacer()
+                        KeyboardShortcuts.Recorder("", name: .toggleZoom)
+                    }
+
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.alwaysOnShortcut)
+                                .font(.system(size: 13, weight: .semibold))
+                            Text(L10n.alwaysOnShortcutDesc)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.secondary)
+                            Text(L10n.requiresModifiers)
                                 .font(.system(size: 10))
                                 .foregroundStyle(.tertiary)
                                 .padding(.top, 2)
@@ -70,25 +113,47 @@ struct GeneralSettingsView: View {
                 Divider()
 
                 SettingsSection(
+                    icon: "magnifyingglass",
+                    title: L10n.sectionRegionZoom,
+                    subtitle: L10n.sectionRegionZoomSubtitle
+                ) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(L10n.regionZoomDrag)
+                            .font(.system(size: 13, weight: .semibold))
+                        Text(L10n.regionZoomScroll)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                        Text(L10n.regionZoomPan)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                        Text(L10n.regionZoomClose)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Divider()
+
+                SettingsSection(
                     icon: "macwindow",
-                    title: "Application",
-                    subtitle: "Configure app launch and display options"
+                    title: L10n.sectionApplication,
+                    subtitle: L10n.sectionApplicationSubtitle
                 ) {
                     SettingsToggleRow(
-                        title: "Clear Drawings on Toggle",
-                        description: "Clear all drawings when toggling overlay off",
+                        title: L10n.clearDrawingsOnToggle,
+                        description: L10n.clearDrawingsOnToggleDesc,
                         isOn: $clearDrawingsOnStart
                     )
 
                     SettingsToggleRow(
-                        title: "Hide Tool Feedback",
-                        description: "Disable visual feedback when switching tools",
+                        title: L10n.hideToolFeedback,
+                        description: L10n.hideToolFeedbackDesc,
                         isOn: $hideToolFeedback
                     )
 
                     SettingsToggleRow(
-                        title: "Show in Dock",
-                        description: "Display Annotate icon in the Dock",
+                        title: L10n.showInDock,
+                        description: L10n.showInDockDesc,
                         isOn: Binding(
                             get: { !hideDockIcon },
                             set: { hideDockIcon = !$0 }
@@ -98,8 +163,8 @@ struct GeneralSettingsView: View {
                     }
 
                     SettingsToggleRow(
-                        title: "Persist Text Mode",
-                        description: "Stay in text mode after pressing Enter",
+                        title: L10n.persistTextMode,
+                        description: L10n.persistTextModeDesc,
                         isOn: $persistTextMode
                     )
                 }
@@ -108,19 +173,19 @@ struct GeneralSettingsView: View {
 
                 SettingsSection(
                     icon: "rectangle.inset.filled",
-                    title: "Board Settings",
-                    subtitle: "Customize board appearance and visibility"
+                    title: L10n.sectionBoard,
+                    subtitle: L10n.sectionBoardSubtitle
                 ) {
                     SettingsToggleRow(
-                        title: "Enable Board",
-                        description: "Show whiteboard or blackboard background",
+                        title: L10n.enableBoard,
+                        description: L10n.enableBoardDesc,
                         isOn: $enableBoard
                     ) {
                         BoardManager.shared.isEnabled = enableBoard
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Board Opacity")
+                        Text(L10n.boardOpacity)
                             .font(.system(size: 13, weight: .semibold))
 
                         HStack(spacing: 8) {
@@ -146,12 +211,12 @@ struct GeneralSettingsView: View {
 
                 SettingsSection(
                     icon: "textformat.size",
-                    title: "Text Tool",
-                    subtitle: "Adjust the default font size for text annotations"
+                    title: L10n.sectionTextTool,
+                    subtitle: L10n.sectionTextToolSubtitle
                 ) {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("Default Text Size")
+                            Text(L10n.defaultTextSize)
                                 .font(.system(size: 13, weight: .semibold))
                             Spacer()
                             Text("\(Int(defaultTextSize)) pt")
@@ -176,15 +241,15 @@ struct GeneralSettingsView: View {
 
                 SettingsSection(
                     icon: "cursorarrow",
-                    title: "Active Cursor",
-                    subtitle: "Cursor appearance when overlay is active"
+                    title: L10n.sectionActiveCursor,
+                    subtitle: L10n.sectionActiveCursorSubtitle
                 ) {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Cursor Style")
+                                Text(L10n.cursorStyle)
                                     .font(.system(size: 13, weight: .semibold))
-                                Text("Choose how the cursor appears while annotating")
+                                Text(L10n.cursorStyleDesc)
                                     .font(.system(size: 11))
                                     .foregroundStyle(.secondary)
                             }
@@ -209,7 +274,7 @@ struct GeneralSettingsView: View {
 
                     if activeCursorStyle == .circle || activeCursorStyle == .crosshair {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Cursor Size")
+                            Text(L10n.cursorSize)
                                 .font(.system(size: 13, weight: .semibold))
                             HStack(spacing: 8) {
                                 Text("8")
@@ -235,12 +300,12 @@ struct GeneralSettingsView: View {
 
                 SettingsSection(
                     icon: "cursorarrow.motionlines",
-                    title: "Cursor Highlight",
-                    subtitle: "Spotlight and click effects for presentations"
+                    title: L10n.sectionCursorHighlight,
+                    subtitle: L10n.sectionCursorHighlightSubtitle
                 ) {
                     SettingsToggleRow(
-                        title: "Enable Cursor Spotlight",
-                        description: "Show spotlight following cursor",
+                        title: L10n.enableCursorSpotlight,
+                        description: L10n.enableCursorSpotlightDesc,
                         isOn: $cursorHighlightEnabled
                     ) {
                         CursorHighlightManager.shared.cursorHighlightEnabled = cursorHighlightEnabled
@@ -248,7 +313,7 @@ struct GeneralSettingsView: View {
 
                     if cursorHighlightEnabled {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Spotlight Size")
+                            Text(L10n.spotlightSize)
                                 .font(.system(size: 13, weight: .semibold))
                             HStack(spacing: 8) {
                                 Text("30")
@@ -270,8 +335,8 @@ struct GeneralSettingsView: View {
                     }
 
                     SettingsToggleRow(
-                        title: "Enable Click Effect",
-                        description: "Ripple on click + highlight while holding",
+                        title: L10n.enableClickEffect,
+                        description: L10n.enableClickEffectDesc,
                         isOn: $clickEffectsEnabled
                     ) {
                         CursorHighlightManager.shared.clickEffectsEnabled = clickEffectsEnabled
@@ -279,7 +344,7 @@ struct GeneralSettingsView: View {
 
                     if clickEffectsEnabled {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Click Effect Size")
+                            Text(L10n.clickEffectSize)
                                 .font(.system(size: 13, weight: .semibold))
                             HStack(spacing: 8) {
                                 Text("30")
@@ -302,7 +367,7 @@ struct GeneralSettingsView: View {
 
                     if clickEffectsEnabled || cursorHighlightEnabled {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Effect Color")
+                            Text(L10n.effectColor)
                                 .font(.system(size: 13, weight: .semibold))
                             HStack(spacing: 6) {
                                 ForEach(Array(colorPalette.enumerated()), id: \.offset) { _, color in

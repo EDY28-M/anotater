@@ -8,12 +8,7 @@ enum ActiveCursorStyle: String, CaseIterable {
     case crosshair = "crosshair"
 
     var displayName: String {
-        switch self {
-        case .none: return "Default"
-        case .outline: return "Outline"
-        case .circle: return "Circle"
-        case .crosshair: return "Crosshair"
-        }
+        L10n.cursorStyleName(self)
     }
 }
 
@@ -267,6 +262,14 @@ class CursorHighlightManager: @unchecked Sendable {
         guard isCursorHidden else { return }
         NSCursor.unhide()
         isCursorHidden = false
+    }
+
+    func prepareForMenuInteraction() {
+        showSystemCursor()
+    }
+
+    func resumeAfterMenuInteraction() {
+        updateCursorVisibility()
     }
 
     func updateCursorVisibility() {

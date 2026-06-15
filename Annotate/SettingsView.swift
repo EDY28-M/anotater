@@ -3,14 +3,14 @@ import SwiftUI
 struct SettingsView: View {
     @State private var selectedTab = 0
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var localization = LocalizationManager.shared
 
     var body: some View {
         VStack(spacing: 0) {
-            // Custom Tab Bar
             HStack(spacing: 0) {
                 CustomTabButton(
                     icon: "gearshape",
-                    label: "General",
+                    label: L10n.tabGeneral,
                     isSelected: selectedTab == 0
                 ) {
                     selectedTab = 0
@@ -18,7 +18,7 @@ struct SettingsView: View {
 
                 CustomTabButton(
                     icon: "keyboard",
-                    label: "Shortcuts",
+                    label: L10n.tabShortcuts,
                     isSelected: selectedTab == 1
                 ) {
                     selectedTab = 1
@@ -29,7 +29,6 @@ struct SettingsView: View {
 
             Divider()
 
-            // Content Area
             Group {
                 if selectedTab == 0 {
                     GeneralSettingsView()
@@ -42,10 +41,9 @@ struct SettingsView: View {
 
             Divider()
 
-            // Done Button
             HStack {
                 Spacer()
-                Button("Done") {
+                Button(L10n.done) {
                     dismiss()
                 }
                 .keyboardShortcut(.defaultAction)
@@ -54,6 +52,7 @@ struct SettingsView: View {
             .padding(.vertical, 12)
         }
         .frame(width: 600, height: 600)
+        .id(localization.language)
     }
 }
 

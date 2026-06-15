@@ -40,5 +40,7 @@
 	<true/>
 	<key>SUEnableDownloaderService</key>
 	<true/>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Annotate needs screen recording access to magnify areas of your screen with Zoom.</string>
 </dict>
 </plist>

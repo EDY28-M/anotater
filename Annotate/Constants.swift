@@ -4,6 +4,7 @@ import KeyboardShortcuts
 extension KeyboardShortcuts.Name {
     static let toggleOverlay = Self("toggleOverlay")
     static let toggleAlwaysOnMode = Self("toggleAlwaysOnMode")
+    static let toggleZoom = Self("toggleZoom", default: .init(.z, modifiers: [.control]))
 }
 
 extension UserDefaults {
@@ -24,6 +25,7 @@ extension UserDefaults {
     static let activeCursorSizeKey = "ActiveCursorSize"
     static let persistTextModeKey = "PersistTextMode"
     static let defaultTextFontSizeKey = "TextFontSize"
+    static let appLanguageKey = "AppLanguage"
 }
 
 let colorPalette: [NSColor] = [

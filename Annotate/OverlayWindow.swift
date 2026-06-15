@@ -644,59 +644,6 @@ class OverlayWindow: NSPanel {
 
     override func keyDown(with event: NSEvent) {
         let cmdPressed = event.modifierFlags.contains(.command)
-        let key = event.characters?.lowercased() ?? ""
-        
-        // Handle single-key shortcuts if no modifiers are pressed
-        if !cmdPressed
-            && event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty
-        {
-            switch key {
-            case ShortcutManager.shared.getShortcut(for: .pen):
-                AppDelegate.shared?.enablePenMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .arrow):
-                AppDelegate.shared?.enableArrowMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .line):
-                AppDelegate.shared?.enableLineMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .highlighter):
-                AppDelegate.shared?.enableHighlighterMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .rectangle):
-                AppDelegate.shared?.enableRectangleMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .circle):
-                AppDelegate.shared?.enableCircleMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .counter):
-                AppDelegate.shared?.enableCounterMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .text):
-                AppDelegate.shared?.enableTextMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .select):
-                AppDelegate.shared?.enableSelectMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .eraser):
-                AppDelegate.shared?.enableEraserMode(NSMenuItem())
-                return
-            case ShortcutManager.shared.getShortcut(for: .colorPicker):
-                AppDelegate.shared?.showColorPicker(nil)
-                return
-            case ShortcutManager.shared.getShortcut(for: .lineWidthPicker):
-                AppDelegate.shared?.showLineWidthPicker(nil)
-                return
-            case ShortcutManager.shared.getShortcut(for: .toggleBoard):
-                AppDelegate.shared?.toggleBoardVisibility(nil)
-                return
-            case ShortcutManager.shared.getShortcut(for: .toggleClickEffects):
-                AppDelegate.shared?.toggleClickEffects(nil)
-                return
-            default:
-                break
-            }
-        }
 
         switch event.keyCode {
         case 53:  // ESC key
@@ -736,7 +683,7 @@ class OverlayWindow: NSPanel {
                 && overlayView.currentTool == .counter
             {
                 overlayView.resetCounter()
-                showToggleFeedback("Counter Reset", icon: "🔄")
+                showToggleFeedback(L10n.counterReset, icon: "🔄")
             }
         default:
             super.keyDown(with: event)
@@ -948,7 +895,7 @@ class OverlayWindow: NSPanel {
     }
     
     private func showLineWidthFeedback(_ width: CGFloat) {
-        let text = String(format: "Line Width: %.2f px", width)
+        let text = L10n.lineWidthFeedback(width)
         showFeedback(text, lineColor: overlayView.currentColor, lineWidth: width)
     }
     
@@ -976,54 +923,47 @@ class OverlayWindow: NSPanel {
     }
 
     private func showFontSizeFeedback(_ size: CGFloat) {
-        let text = String(format: "Font Size: %.0f pt", size)
+        let text = L10n.fontSizeFeedback(size)
         showFeedback(text)
     }
     
     func showToggleFeedback(_ text: String, icon: String) {
+        guard isVisible else { return }
+
         let hideToolFeedback = UserDefaults.standard.bool(forKey: UserDefaults.hideToolFeedbackKey)
         guard !hideToolFeedback else { return }
         showFeedback("\(icon) \(text)")
     }
 
     func showToolFeedback(_ tool: ToolType) {
-        // Check if tool feedback is hidden in settings (default: false, meaning show feedback)
+        guard isVisible else { return }
+
         let hideToolFeedback = UserDefaults.standard.bool(forKey: UserDefaults.hideToolFeedbackKey)
         guard !hideToolFeedback else { return }
 
-        let toolName: String
+        let toolName = tool.displayName
         let icon: String
 
         switch tool {
         case .pen:
-            toolName = "Pen"
             icon = "✒️"
         case .arrow:
-            toolName = "Arrow"
             icon = "➡️"
         case .line:
-            toolName = "Line"
             icon = "📏"
         case .highlighter:
-            toolName = "Highlighter"
             icon = "🟨"
         case .rectangle:
-            toolName = "Rectangle"
             icon = "🔲"
         case .circle:
-            toolName = "Circle"
             icon = "⭕"
         case .counter:
-            toolName = "Counter"
             icon = "🔢"
         case .text:
-            toolName = "Text"
             icon = "📝"
         case .select:
-            toolName = "Select"
             icon = "👆"
         case .eraser:
-            toolName = "Eraser"
             icon = "🧹"
         }
 

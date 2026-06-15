@@ -23,7 +23,7 @@ final class ShortcutFieldTests: XCTestCase {
 
     func testShortcutRecordingUpdatesManager() {
         let initialShortcut = ShortcutManager.shared.getShortcut(for: .pen)
-        XCTAssertEqual(initialShortcut, "p", "Pen should start with default 'p'")
+        XCTAssertEqual(initialShortcut, "3", "Pen should start with default '3'")
 
         ShortcutManager.shared.setShortcut("f", for: .pen)
 
@@ -32,15 +32,13 @@ final class ShortcutFieldTests: XCTestCase {
     }
 
     func testShortcutRecordingRejectsConflicts() {
-        // Arrow already uses "a" by default
         let arrowShortcut = ShortcutManager.shared.getShortcut(for: .arrow)
-        XCTAssertEqual(arrowShortcut, "a")
+        XCTAssertEqual(arrowShortcut, "1")
 
-        // Attempt to set Pen to "a" (should be rejected)
-        ShortcutManager.shared.setShortcut("a", for: .pen)
+        ShortcutManager.shared.setShortcut("1", for: .pen)
 
         let penShortcut = ShortcutManager.shared.getShortcut(for: .pen)
-        XCTAssertEqual(penShortcut, "p", "Pen should keep default 'p' when trying to set conflicting 'a'")
+        XCTAssertEqual(penShortcut, "3", "Pen should keep default '3' when trying to set conflicting '1'")
     }
 
     func testAppDelegateMenuEquivalentsCalledAfterShortcutChange() {
@@ -95,7 +93,7 @@ final class ShortcutFieldTests: XCTestCase {
         var shortcuts = ShortcutManager.shared.allShortcuts
 
         let initialPenShortcut = shortcuts[.pen]
-        XCTAssertEqual(initialPenShortcut, "p")
+        XCTAssertEqual(initialPenShortcut, "3")
 
         ShortcutManager.shared.setShortcut("f", for: .pen)
 
@@ -138,17 +136,19 @@ final class ShortcutFieldTests: XCTestCase {
     // MARK: - Multiple Tools Tests
 
     func testCanRecordShortcutsForAllTools() {
+        ShortcutManager.shared.resetAllToDefault()
+
         let customShortcuts: [(ShortcutKey, String)] = [
-            (.pen, "1"),
-            (.arrow, "2"),
-            (.line, "3"),
-            (.highlighter, "4"),
-            (.rectangle, "5"),
-            (.circle, "6"),
-            (.counter, "7"),
-            (.text, "8"),
-            (.select, "9"),
-            (.colorPicker, "0")
+            (.pen, "8"),
+            (.arrow, "9"),
+            (.line, "0"),
+            (.highlighter, "a"),
+            (.rectangle, "x"),
+            (.circle, "y"),
+            (.counter, "u"),
+            (.text, "m"),
+            (.select, "q"),
+            (.colorPicker, "j")
         ]
 
         for (tool, newKey) in customShortcuts {

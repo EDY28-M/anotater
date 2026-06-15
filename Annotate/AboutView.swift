@@ -3,6 +3,7 @@ import SwiftUI
 
 struct AboutView: View {
     private let updaterController: SPUStandardUpdaterController
+    @ObservedObject private var localization = LocalizationManager.shared
 
     init(updaterController: SPUStandardUpdaterController) {
         self.updaterController = updaterController
@@ -23,7 +24,6 @@ struct AboutView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            // App Icon and Name
             VStack(spacing: 12) {
                 if let appIcon = NSImage(named: "AppIcon") {
                     Image(nsImage: appIcon)
@@ -47,7 +47,7 @@ struct AboutView: View {
                         .font(.title2)
                         .fontWeight(.semibold)
                     
-                    Text("Version \(appVersion) (\(buildNumber))")
+                    Text(L10n.version(appVersion, build: buildNumber))
                         .font(.body)
                         .foregroundColor(.secondary)
                 }
@@ -56,14 +56,13 @@ struct AboutView: View {
             Divider()
                 .padding(.horizontal)
             
-            // Update Section
             VStack(spacing: 12) {
-                Button("Check for Updates") {
+                Button(L10n.checkForUpdates) {
                     updaterController.checkForUpdates(nil)
                 }
                 .buttonStyle(.borderedProminent)
                 
-                Text("Automatic updates are enabled")
+                Text(L10n.automaticUpdatesEnabled)
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -71,17 +70,16 @@ struct AboutView: View {
             Divider()
                 .padding(.horizontal)
             
-            // Links and Attribution
             VStack(spacing: 8) {
                 HStack(spacing: 16) {
                     Link("GitHub", destination: URL(string: "https://github.com/epilande/Annotate")!)
                         .font(.caption)
                     
-                    Link("Report Issue", destination: URL(string: "https://github.com/epilande/Annotate/issues")!)
+                    Link(L10n.reportIssue, destination: URL(string: "https://github.com/epilande/Annotate/issues")!)
                         .font(.caption)
                 }
                 
-                Text("Created by epilande")
+                Text(L10n.createdBy("epilande"))
                     .font(.caption)
                     .foregroundColor(.secondary)
             }

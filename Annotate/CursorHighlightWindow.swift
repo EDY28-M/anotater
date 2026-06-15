@@ -84,6 +84,7 @@ class CursorHighlightWindow: NSPanel {
 
     @objc private func updateAnimation() {
         let manager = CursorHighlightManager.shared
+        manager.cursorPosition = NSEvent.mouseLocation
 
         // Only call update functions for active features (or when transitioning to inactive to hide)
         let showingSpotlight = manager.shouldShowCursorHighlight

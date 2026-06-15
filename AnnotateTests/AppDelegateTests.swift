@@ -15,6 +15,7 @@ final class AppDelegateTests: XCTestCase, Sendable {
             testDefaults = TestUserDefaults.create()
             BoardManager.shared = BoardManager(userDefaults: testDefaults)
             ShortcutManager.shared = ShortcutManager(userDefaults: testDefaults)
+            LocalizationManager.shared = LocalizationManager(userDefaults: testDefaults)
 
             appDelegate = AppDelegate(userDefaults: testDefaults)
             appDelegate.applicationDidFinishLaunching(
@@ -32,13 +33,13 @@ final class AppDelegateTests: XCTestCase, Sendable {
 
     func testInitialization() {
         XCTAssertNotNil(appDelegate.statusItem)
-        XCTAssertNotNil(appDelegate.statusItem.menu)
+        XCTAssertNotNil(appDelegate.statusBarMenu)
         XCTAssertEqual(appDelegate.currentColor, .systemRed)
         XCTAssertNotNil(AppDelegate.shared)
     }
 
     func testStatusBarMenu() {
-        guard let menu = appDelegate.statusItem.menu else {
+        guard let menu = appDelegate.statusBarMenu else {
             XCTFail("Status bar menu not initialized")
             return
         }
@@ -80,10 +81,10 @@ final class AppDelegateTests: XCTestCase, Sendable {
             XCTAssertEqual(window.overlayView.currentTool, .line)
         }
         
-        if let menu = appDelegate.statusItem.menu,
+        if let menu = appDelegate.statusBarMenu,
             let currentToolItem = menu.item(at: 3)  // Index 3 is "Current Tool" menu item
         {
-            XCTAssertEqual(currentToolItem.title, "Current Tool: Line")
+            XCTAssertEqual(currentToolItem.title, L10n.currentTool(.line))
         }
     }
 
@@ -93,10 +94,10 @@ final class AppDelegateTests: XCTestCase, Sendable {
             XCTAssertEqual(window.overlayView.currentTool, .counter)
         }
 
-        if let menu = appDelegate.statusItem.menu,
+        if let menu = appDelegate.statusBarMenu,
             let currentToolItem = menu.item(at: 3)  // Index 3 is "Current Tool" menu item
         {
-            XCTAssertEqual(currentToolItem.title, "Current Tool: Counter")
+            XCTAssertEqual(currentToolItem.title, L10n.currentTool(.counter))
         }
     }
 
@@ -277,7 +278,7 @@ final class AppDelegateTests: XCTestCase, Sendable {
     }
 
     func testUpdateBoardMenuItems() {
-        guard let menu = appDelegate.statusItem.menu else {
+        guard let menu = appDelegate.statusBarMenu else {
             XCTFail("Status bar menu not initialized")
             return
         }

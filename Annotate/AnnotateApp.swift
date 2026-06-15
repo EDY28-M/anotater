@@ -13,6 +13,10 @@ struct AnnotateApp: App {
         KeyboardShortcuts.onKeyDown(for: .toggleAlwaysOnMode) {
             AppDelegate.shared?.toggleAlwaysOnMode()
         }
+
+        KeyboardShortcuts.onKeyDown(for: .toggleZoom) {
+            AppDelegate.shared?.toggleRegionZoom()
+        }
     }
 
     var body: some Scene {

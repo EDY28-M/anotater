@@ -4,40 +4,41 @@ struct ShortcutsSettingsView: View {
     @State private var shortcuts: [ShortcutKey: String] = ShortcutManager.shared.allShortcuts
     @State private var editingShortcut: ShortcutKey?
     @State private var showResetConfirmation = false
+    @ObservedObject private var localization = LocalizationManager.shared
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 32) {
                 SettingsSection(
                     icon: "pencil.tip",
-                    title: "Drawing Tools",
-                    subtitle: "Basic drawing and annotation shortcuts"
+                    title: L10n.sectionDrawingTools,
+                    subtitle: L10n.sectionDrawingToolsSubtitle
                 ) {
                     ShortcutSettingRow(
                         tool: .pen,
-                        label: "Pen",
-                        description: "Draw freeform pen strokes",
+                        label: L10n.shortcutName(.pen),
+                        description: L10n.shortcutDescription(.pen),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .arrow,
-                        label: "Arrow",
-                        description: "Draw directional arrows",
+                        label: L10n.shortcutName(.arrow),
+                        description: L10n.shortcutDescription(.arrow),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .line,
-                        label: "Line",
-                        description: "Draw straight lines",
+                        label: L10n.shortcutName(.line),
+                        description: L10n.shortcutDescription(.line),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .highlighter,
-                        label: "Highlighter",
-                        description: "Highlight with transparency",
+                        label: L10n.shortcutName(.highlighter),
+                        description: L10n.shortcutDescription(.highlighter),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
@@ -47,20 +48,13 @@ struct ShortcutsSettingsView: View {
 
                 SettingsSection(
                     icon: "square.on.circle",
-                    title: "Shapes",
-                    subtitle: "Geometric shape shortcuts"
+                    title: L10n.sectionShapes,
+                    subtitle: L10n.sectionShapesSubtitle
                 ) {
                     ShortcutSettingRow(
-                        tool: .rectangle,
-                        label: "Rectangle",
-                        description: "Draw rectangular shapes",
-                        shortcuts: $shortcuts,
-                        editingShortcut: $editingShortcut
-                    )
-                    ShortcutSettingRow(
                         tool: .circle,
-                        label: "Circle",
-                        description: "Draw circular shapes",
+                        label: L10n.shortcutName(.circle),
+                        description: L10n.shortcutDescription(.circle),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
@@ -70,34 +64,41 @@ struct ShortcutsSettingsView: View {
 
                 SettingsSection(
                     icon: "wand.and.stars",
-                    title: "Advanced Tools",
-                    subtitle: "Additional annotation features"
+                    title: L10n.sectionAdvancedTools,
+                    subtitle: L10n.sectionAdvancedToolsSubtitle
                 ) {
                     ShortcutSettingRow(
                         tool: .counter,
-                        label: "Counter",
-                        description: "Add numbered counters",
+                        label: L10n.shortcutName(.counter),
+                        description: L10n.shortcutDescription(.counter),
+                        shortcuts: $shortcuts,
+                        editingShortcut: $editingShortcut
+                    )
+                    ShortcutSettingRow(
+                        tool: .rectangle,
+                        label: L10n.shortcutName(.rectangle),
+                        description: L10n.shortcutDescription(.rectangle),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .text,
-                        label: "Text",
-                        description: "Add text annotations",
+                        label: L10n.shortcutName(.text),
+                        description: L10n.shortcutDescription(.text),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .select,
-                        label: "Select",
-                        description: "Select and edit annotations",
+                        label: L10n.shortcutName(.select),
+                        description: L10n.shortcutDescription(.select),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .eraser,
-                        label: "Eraser",
-                        description: "Remove annotations by dragging",
+                        label: L10n.shortcutName(.eraser),
+                        description: L10n.shortcutDescription(.eraser),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
@@ -107,34 +108,34 @@ struct ShortcutsSettingsView: View {
 
                 SettingsSection(
                     icon: "slider.horizontal.3",
-                    title: "Utilities",
-                    subtitle: "Color, width, and board controls"
+                    title: L10n.sectionUtilities,
+                    subtitle: L10n.sectionUtilitiesSubtitle
                 ) {
                     ShortcutSettingRow(
                         tool: .colorPicker,
-                        label: "Color Picker",
-                        description: "Choose annotation color",
+                        label: L10n.shortcutName(.colorPicker),
+                        description: L10n.shortcutDescription(.colorPicker),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .lineWidthPicker,
-                        label: "Line Width",
-                        description: "Adjust stroke width",
+                        label: L10n.shortcutName(.lineWidthPicker),
+                        description: L10n.shortcutDescription(.lineWidthPicker),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .toggleBoard,
-                        label: "Toggle Board",
-                        description: "Show or hide board background",
+                        label: L10n.shortcutName(.toggleBoard),
+                        description: L10n.shortcutDescription(.toggleBoard),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
                     ShortcutSettingRow(
                         tool: .toggleClickEffects,
-                        label: "Toggle Cursor Highlight",
-                        description: "Enable or disable cursor visual feedback",
+                        label: L10n.shortcutName(.toggleClickEffects),
+                        description: L10n.shortcutDescription(.toggleClickEffects),
                         shortcuts: $shortcuts,
                         editingShortcut: $editingShortcut
                     )
@@ -147,7 +148,7 @@ struct ShortcutsSettingsView: View {
                     Button {
                         showResetConfirmation = true
                     } label: {
-                        Label("Reset All to Default", systemImage: "arrow.counterclockwise")
+                        Label(L10n.resetAllToDefault, systemImage: "arrow.counterclockwise")
                             .font(.system(size: 13, weight: .medium))
                             .padding(.vertical, 4)
                             .padding(.horizontal, 8)
@@ -163,15 +164,15 @@ struct ShortcutsSettingsView: View {
         .onAppear {
             shortcuts = ShortcutManager.shared.allShortcuts
         }
-        .alert("Reset All Shortcuts?", isPresented: $showResetConfirmation) {
-            Button("Cancel", role: .cancel) {}
-            Button("Reset", role: .destructive) {
+        .alert(L10n.resetShortcutsTitle, isPresented: $showResetConfirmation) {
+            Button(L10n.cancel, role: .cancel) {}
+            Button(L10n.reset, role: .destructive) {
                 ShortcutManager.shared.resetAllToDefault()
                 shortcuts = ShortcutManager.shared.allShortcuts
                 editingShortcut = nil
             }
         } message: {
-            Text("This will reset all keyboard shortcuts to their default values. This action cannot be undone.")
+            Text(L10n.resetShortcutsMessage)
         }
     }
 }
@@ -209,7 +210,7 @@ struct ShortcutSettingRow: View {
                     .frame(minWidth: 60)
                 } else {
                     Button(action: { editingShortcut = tool }) {
-                        Text(shortcuts[tool] ?? tool.defaultKey)
+                        Text(ShortcutManager.shared.displayShortcut(for: tool))
                             .font(.system(size: 13, weight: .medium, design: .monospaced))
                             .foregroundStyle(.primary)
                             .frame(minWidth: 32)
@@ -241,7 +242,7 @@ struct ShortcutSettingRow: View {
                             .foregroundStyle(isHoveringReset ? .secondary : .tertiary)
                     }
                     .buttonStyle(.plain)
-                    .help("Reset to default")
+                    .help(L10n.resetToDefaultHelp)
                     .onHover { isHoveringReset = $0 }
                 }
             }
